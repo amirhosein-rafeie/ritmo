@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import navvid from "../assets/vidnav.mp4";
-
-import SymbolFrame from "../assets/Symbol Frame.png";
+import navvid from "../../assets/vidnav.mp4";
+import Symbol from "../../assets/SymbolFrame.png";
 function Navbar() {
   const [open, setOpen] = useState(false);
   return (
@@ -19,7 +18,7 @@ function Navbar() {
           muted
         ></video>
 
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-800/70 via-purple-800/60 to-pink-600/70"></div>
+        <div className="absolute inset-0 bg-linear-to-r from-blue-800/70 via-purple-800/60 to-pink-600/70"></div>
 
         <nav className="absolute top-0 right-0 left-0 z-20 flex items-center justify-between px-12 py-4 text-white">
           <div className="flex items-center gap-3 ">
@@ -27,14 +26,14 @@ function Navbar() {
               RITMO
             </span>
             <img
-              src={SymbolFrame}
+              src={Symbol}
               alt="Ritmo Logo"
               className="object-contain  w-[66px] h-[48]"
             />
           </div>
 
-          <ul className="flex gap-10 text-sm font-medium">
-            <li className="hover:text-pink-400 cursor-pointer">خانه</li>
+          <ul className="flex gap-10  font-vazir">
+            <li className="hover:text-pink-400 cursor-pointer ">خانه</li>
             <li className="hover:text-pink-400 cursor-pointer">پریمیوم</li>
             <li className="hover:text-pink-400 cursor-pointer">
               سوالات متداول
@@ -47,7 +46,7 @@ function Navbar() {
         </nav>
 
         <div className="relative z-10 flex flex-col items-center justify-center h-full text-center">
-          <h1 className="text-5xl font-extrabold mb-6 drop-shadow-lg">
+          <h1 className=" font-vazir text-4xl mb-6 drop-shadow-lg font-bold  ">
             جهانی از موسیقی و پادکست
           </h1>
 

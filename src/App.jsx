@@ -1,6 +1,6 @@
 import React from "react";
-import Navbar from "./components/Navbar";
-import "./App.css";
+import Navbar from "./components/Home/Navbar.jsx";
+import "./index.css";
 function App() {
   return (
     <>
