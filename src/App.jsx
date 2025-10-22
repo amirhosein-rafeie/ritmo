@@ -3,8 +3,8 @@ import { ThemeProvider, createTheme } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
-import RitmoPlus from "./pages/RitmoPlus";
 import "./index.css";
+import RitmoPlus from "./Pages/RitmoPlus";
 
 const theme = createTheme({
   palette: {

@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@import "tailwindcss";
+.bg-three-color {
+  background: linear-gradient(45deg, #ed265d 25%, #4353ff 80%);
+}
+.bg-three-color:hover {
+  background: linear-gradient(45deg, #ed265d 25%, #4353ff 66%);
+}
