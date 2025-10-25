@@ -2,6 +2,7 @@ import { Box, Typography } from "@mui/material";
 import RitmoPlusCards from "../components/ritmo-plus/RitmoPlusCards";
 import Footer from "../components/home/Footer";
 import RitmoPlusNavbar from "../components/ritmo-plus/RitmoPlusNavbar";
+import FAQ from "../components/ritmo-plus/FAQ";
 
 const RitmoPlus = () => {
   return (
@@ -55,6 +56,7 @@ const RitmoPlus = () => {
 
           <RitmoPlusCards />
         </Box>
+        <FAQ />
         <Footer />
       </Box>
     </>
