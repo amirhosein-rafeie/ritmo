@@ -29,9 +29,11 @@ function Navbar() {
         <li className="hover:text-pink-400 cursor-pointer">سوالات متداول</li>
       </ul>
 
-      <button className="bg-black/60 hover:bg-black/80  rounded-lg  h-[48px] w-[159px] cursor-pointer">
-        ورود / ثبت نام
-      </button>
+      <Link to="/Loginpage">
+        <button className="bg-black/60 hover:bg-black/80  rounded-lg  h-[48px] w-[159px] cursor-pointer">
+          ورود / ثبت نام
+        </button>
+      </Link>
     </nav>
   );
 }

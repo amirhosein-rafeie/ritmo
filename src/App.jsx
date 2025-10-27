@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import "./index.css";
 import RitmoPlus from "./Pages/RitmoPlus";
+import BackLog from "./components/LoginPages/BackLog";
 
 const theme = createTheme({
   palette: {
@@ -30,6 +31,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/ritmo-plus" element={<RitmoPlus />} />
+          <Route path="/Loginpage" element={<BackLog />} />
         </Routes>
       </Router>
     </ThemeProvider>
