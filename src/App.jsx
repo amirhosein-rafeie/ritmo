@@ -2,8 +2,12 @@ import React from "react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Provider } from "react-redux";
+import { store } from "./store/store";
 import Home from "./pages/Home";
 import RitmoPlus from "./pages/RitmoPlus";
+import MusicDashboard from "./pages/MusicDashboard";
+import MusicPlayer from "./components/music-player/MusicPlayer";
 import "./index.css";
 
 const theme = createTheme({
@@ -18,21 +22,25 @@ const theme = createTheme({
     },
   },
   typography: {
-    fontFamily: "Vazirmatn, Tahoma, Arial, sans-serif",
+    fontFamily: "Vazirmatn, sans-serif",
   },
 });
 
 function App() {
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <Router>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/ritmo-plus" element={<RitmoPlus />} />
-        </Routes>
-      </Router>
-    </ThemeProvider>
+    <Provider store={store}>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <Router>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/ritmo-plus" element={<RitmoPlus />} />
+            <Route path="/music-dashboard" element={<MusicDashboard />} />
+          </Routes>
+        </Router>
+        <MusicPlayer />
+      </ThemeProvider>
+    </Provider>
   );
 }
 

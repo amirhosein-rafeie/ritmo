@@ -1,5 +1,6 @@
 import { Box, Typography } from "@mui/material";
 import { useState, useRef } from "react";
+import { coloredIcons, premiumFeatures, freeFeatures, pricingOptions, featureCards } from "../../data/ritmoPlus";
 
 const RitmoPlusCards = () => {
   const [isPremiumClicked, setIsPremiumClicked] = useState(false);
@@ -59,14 +60,7 @@ const RitmoPlusCards = () => {
     },
   ];
 
-  const coloredIcons = [
-    "/computer3colored.png",
-    "/music2colored.png",
-    "/disk1colored.png",
-    "/peofile5colored.png",
-    "/music4colored.png",
-    "/date4colored.png",
-  ];
+  
   return (
     <Box
       sx={{
@@ -152,15 +146,7 @@ const RitmoPlusCards = () => {
               gap: "1px",
             }}
           >
-            {[
-              "دسترسی به محتوای انحصاری و ویژه",
-              "پخش بدون تبلیغات",
-              "دانلود و گوش دادن آفلاین",
-              "کیفیت پخش بالا (High Quality)",
-              "امکان رد کردن نامحدود موسیقی‌ها",
-              "امکان شخصی‌سازی بیشتر پلی‌لیست‌ها",
-              "پشتیبانی ویژه و سریع",
-            ].map((feature, i) => (
+            {premiumFeatures.map((feature, i) => (
               <Typography
                 key={i}
                 sx={{
@@ -185,10 +171,7 @@ const RitmoPlusCards = () => {
               justifyContent: "center",
             }}
           >
-            {[
-              { text: "ماهانه ۴۰ هزار تومان" },
-              { text: "سالانه ۴۰۰ هزار تومان" },
-            ].map((btn, i) => (
+            {pricingOptions.map((btn, i) => (
               <Box
                 key={i}
                 sx={{
@@ -290,14 +273,7 @@ const RitmoPlusCards = () => {
               gap: "1px",
             }}
           >
-            {[
-              "آرشیو عمومی",
-              "ساخت پلی‌لیست",
-              "پخش آنلاین",
-              "تبلیغات بین محتوا",
-              "کیفیت معمولی",
-              "دنبال کردن هنرمندان",
-            ].map((feature, i) => (
+            {freeFeatures.map((feature, i) => (
               <Typography
                 key={i}
                 sx={{
@@ -372,38 +348,7 @@ const RitmoPlusCards = () => {
             gap: "61px",
           }}
         >
-          {[
-            {
-              title: "چنددستگاهی",
-              text: "قابلیت گوش دادن به موسیقی یا پادکست روی چند دستگاه (مانند موبایل، لپ‌تاپ، و تلویزیون) به صورت همزمان.",
-              icon: "/computer3.png",
-            },
-            {
-              title: "پلی‌لیست گروهی",
-              text: "امکان ایجاد و مدیریت پلی‌لیست‌های مشترک با دوستان و مشاهده تغییرات آن‌ها به صورت لحظه‌ای.",
-              icon: "/music2.png",
-            },
-            {
-              title: "ریتم اختصاصی",
-              text: "ایجاد ایستگاه‌های موسیقی هوشمند که بر اساس سلیقه‌ی کاربران به صورت داینامیک بروزرسانی می‌شوند.",
-              icon: "/disk1.png",
-            },
-            {
-              title: "پروفایل پلاس",
-              text: "امکان شخصی‌سازی پروفایل کاربری با نمایش سلیقه‌های موسیقی، آمار شنیدن و محبوب‌ترین آهنگ‌های در ماه.",
-              icon: "/profile5.png",
-            },
-            {
-              title: "محتوای ویژه",
-              text: "دریافت پیام‌های صوتی یا ویدئویی از هنرمندان محبوب کاربران به همراه محتوای اختصاصی مانند اجراهای زنده یا پشت صحنه.",
-              icon: "/music4.png",
-            },
-            {
-              title: "تقویم ریتمو",
-              text: "دسترسی به تقویم رویدادهای موسیقی (کنسرت‌ها و انتشار آثار) بر اساس هنرمندان مورد علاقه و امکان خرید بلیت مستقیم.",
-              icon: "/date4.png",
-            },
-          ].map((feature, i) => (
+          {featureCards.map((feature, i) => (
             <Box
               key={i}
               sx={{

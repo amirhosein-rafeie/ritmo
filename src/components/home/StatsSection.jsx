@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import { Box, Typography } from "@mui/material";
+import useConvertToPersian from "../../utils/hooks/useConvertToPersian";
 
 const StatsSection = () => {
+  const convertToPersian = useConvertToPersian();
   const [isVisible, setIsVisible] = useState(false);
   const [counts, setCounts] = useState({
     first: 0,
@@ -61,10 +63,6 @@ const StatsSection = () => {
   }, [isVisible]);
 
   const formatValue = (value, type) => {
-    const persianNumbers = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
-    const convertToPersian = (num) =>
-      num.toString().replace(/[0-9]/g, (d) => persianNumbers[d]);
-
     switch (type) {
       case "first":
         return `+${convertToPersian(value)}M`;
