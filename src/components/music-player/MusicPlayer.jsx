@@ -18,8 +18,9 @@ const MusicPlayer = () => {
     currentTime,
     duration,
     volume,
+    isVisible,
     togglePlayPause,
-    stopTrack,
+    hidePlayer,
     setCurrentTime,
     setDuration,
     setVolume,
@@ -106,13 +107,13 @@ const MusicPlayer = () => {
         }
       } else if (e.code === "ArrowDown") {
         e.preventDefault();
-        stopTrack();
+        hidePlayer();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentTrack, togglePlayPause, stopTrack]);
+  }, [currentTrack, togglePlayPause, hidePlayer]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -141,7 +142,7 @@ const MusicPlayer = () => {
     };
   }, [currentTrack, setCurrentTime, setDuration]);
 
-  if (!currentTrack) return null;
+  if (!currentTrack || !isVisible) return null;
 
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
@@ -518,6 +519,23 @@ const MusicPlayer = () => {
                 alt="maximize"
                 style={{ width: "22px", height: "22px" }}
               />
+            </IconButton>
+            <IconButton
+              onClick={hidePlayer}
+              aria-label="close player"
+              sx={{
+                color: "#fff",
+                padding: 0,
+                minWidth: "30px",
+                width: "30px",
+                height: "30px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                "&:hover": { opacity: 0.6 },
+              }}
+            >
+              <Close sx={{ fontSize: "22px" }} />
             </IconButton>
           </Box>
 
