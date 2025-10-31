@@ -1,6 +1,6 @@
 import { Box, Typography } from "@mui/material";
-import RitmoPlusCards from "../components/ritmo-plus/RitmoPlusCards";
-import Footer from "../components/home/Footer";
+import RitmoPlusCards from "../components/RitmoPlus/RitmoPlusCards";
+import Footer from "../components/Footer/Footer";
 
 const RitmoPlus = () => {
   return (
