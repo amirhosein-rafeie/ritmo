@@ -1,7 +1,14 @@
 import LandingLayout from "../layout/LandingLayout";
 import Navbar from "../Navbar";
+import { useNavigate } from "react-router-dom";
 
 function HomeNavbar() {
+  const navigate = useNavigate();
+
+  const handleMusicDashboardClick = () => {
+    navigate("/music-dashboard");
+  };
+
   return (
     <LandingLayout>
       <Navbar />
@@ -12,7 +19,10 @@ function HomeNavbar() {
         </h1>
 
         <div className="flex justify-center gap-4 ">
-          <button className="w-[135px] h-[48px] rounded-[8px] text-white cursor-pointer bg-three-color ">
+          <button 
+            onClick={handleMusicDashboardClick}
+            className="w-[135px] h-[48px] rounded-[8px] text-white cursor-pointer bg-three-color "
+          >
             داشبورد اهنگ
           </button>
           <button className="bg-black/60 hover:bg-black/80 w-[135px] h-[48px] rounded-[8px] ">
