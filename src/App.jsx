@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import RitmoPlus from "./pages/RitmoPlus";
 import MusicDashboard from "./pages/MusicDashboard";
 import MusicPlayer from "./components/music-player/MusicPlayer";
+import BackLog from "./components/LoginPages/BackLog";
 import "./index.css";
 
 const theme = createTheme({
@@ -36,6 +37,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/ritmo-plus" element={<RitmoPlus />} />
             <Route path="/music-dashboard" element={<MusicDashboard />} />
+            <Route path="/Loginpage" element={<BackLog />} />
           </Routes>
         </Router>
         <MusicPlayer />
