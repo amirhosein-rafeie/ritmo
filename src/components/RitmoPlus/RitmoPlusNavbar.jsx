@@ -11,10 +11,9 @@ export default function RitmoPlusNavbar() {
       >
         <div className="relative mb-3 translate-x-[415px] text-xl">
           <span
-            className=" font-vazir relative font-bold 
-            
-            before:content-[''] before:absolute before:right-full before:top-1/2 before:-translate-y-1/2 before:w-[800px] before:h-[1px] before:bg-white before:mr-7
-            after:content-[''] after:absolute after:right-full after:top-1/2 after:-translate-y-1/2 after:w-2 after:h-2 after:bg-white after:rounded-full after:mr-[20px]"
+            className=" font-vazir relative font-bold px-10
+            before:content-[''] before:absolute before:right-full before:top-1/2 before:-translate-y-1/2 before:w-[800px] before:h-[1px] before:bg-white before:mr-[173px]
+            after:content-[''] after:absolute after:right-full after:top-1/2 after:-translate-y-1/2 after:w-2 after:h-2 after:bg-white after:rounded-full after:mr-[173px]"
           >
             فقط با پرداخت ۴۰ هزار تومان در ماه
           </span>

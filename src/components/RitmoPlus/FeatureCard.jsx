@@ -3,16 +3,18 @@ import { Box, Typography } from "@mui/material";
 const FeatureCard = ({ feature, coloredIcon, isPremium, background }) => {
   const iconSrc = isPremium && coloredIcon ? coloredIcon : feature.icon;
 
+  const iconSize = isPremium ? 130 : 64;
+
   const iconStyles = {
     objectFit: "cover",
     objectPosition: "center",
     display: "block",
-    opacity: 1,
-    transform: "scale(1)",
-    width: isPremium ? "130px" : "64px",
-    height: isPremium ? "130px" : "64px",
-    filter: isPremium ? "drop-shadow(0 0 6px rgba(237, 38, 93, 0.6))" : "none",
-    transition: isPremium ? "all 0.5s ease" : "none",
+    width: `${iconSize}px`,
+    height: `${iconSize}px`,
+    transform: isPremium ? "scale(1.1)" : "scale(1)",
+    filter: isPremium ? "drop-shadow(0 0 8px rgba(237, 38, 93, 0.7))" : "none",
+    transition: "transform 0.4s ease, filter 0.4s ease",
+    willChange: "transform, filter",
   };
 
   return (
@@ -33,7 +35,6 @@ const FeatureCard = ({ feature, coloredIcon, isPremium, background }) => {
         flexDirection: "column",
         alignItems: "center",
         textAlign: "center",
-        transition: "all 0.5s ease",
         overflow: "visible",
       }}
     >
@@ -46,8 +47,8 @@ const FeatureCard = ({ feature, coloredIcon, isPremium, background }) => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          width: isPremium ? "130px" : "64px",
-          height: isPremium ? "130px" : "64px",
+          width: `${iconSize}px`,
+          height: `${iconSize}px`,
           overflow: "visible",
         }}
       >
