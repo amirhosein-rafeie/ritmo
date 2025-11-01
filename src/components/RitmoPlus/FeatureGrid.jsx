@@ -36,6 +36,7 @@ const FeatureGrid = ({ features, coloredIcons, isPremium, sectionRef }) => {
           display: "grid",
           gridTemplateColumns: "repeat(3, 1fr)",
           gap: "61px",
+          overflow: "visible",
         }}
       >
         {features.map((feature, index) => (

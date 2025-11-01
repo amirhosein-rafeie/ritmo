@@ -1,9 +1,8 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import Container from "../../assets/Container.png";
 import Window from "../../assets/Window.png";
 import Apple from "../../assets/Apple.png";
-function Main() {
+function Downpart() {
   return (
     <>
       <div className="relative bg-[#0D0D0E] flex flex-col items-center justify-center py-12">
@@ -36,4 +35,4 @@ function Main() {
   );
 }
 
-export default Main;
+export default Downpart;

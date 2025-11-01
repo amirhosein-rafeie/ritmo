@@ -2,29 +2,17 @@ import { Box, Typography } from "@mui/material";
 
 const FeatureCard = ({ feature, coloredIcon, isPremium, background }) => {
   const iconSrc = isPremium && coloredIcon ? coloredIcon : feature.icon;
-  const premiumIconStyles = {
-    position: "absolute",
-    top: "-20px",
-    width: "130px",
-    height: "130px",
+
+  const iconStyles = {
     objectFit: "cover",
     objectPosition: "center",
-    filter: "drop-shadow(0 0 6px rgba(237, 38, 93, 0.6))",
     display: "block",
     opacity: 1,
     transform: "scale(1)",
-    transition: "opacity 0.5s ease, transform 0.5s ease",
-  };
-
-  const defaultIconStyles = {
-    width: "64px",
-    height: "64px",
-    objectFit: "contain",
-    objectPosition: "center",
-    opacity: 1,
-    display: "block",
-    transform: "scale(1)",
-    transition: "opacity 0.5s ease, transform 0.5s ease",
+    width: isPremium ? "130px" : "64px",
+    height: isPremium ? "130px" : "64px",
+    filter: isPremium ? "drop-shadow(0 0 6px rgba(237, 38, 93, 0.6))" : "none",
+    transition: isPremium ? "all 0.5s ease" : "none",
   };
 
   return (
@@ -35,8 +23,7 @@ const FeatureCard = ({ feature, coloredIcon, isPremium, background }) => {
         minWidth: "298px",
         maxWidth: "298px",
         paddingTop: "56px",
-        paddingRight: "32px",
-        paddingLeft: "32px",
+        paddingX: "32px",
         borderRadius: "8px",
         border: "1px solid #393E4B",
         background,
@@ -47,26 +34,24 @@ const FeatureCard = ({ feature, coloredIcon, isPremium, background }) => {
         alignItems: "center",
         textAlign: "center",
         transition: "all 0.5s ease",
+        overflow: "visible",
       }}
     >
       <Box
         sx={{
           position: "absolute",
-          top: "-35px",
+          top: isPremium ? "-50px" : "-35px",
           left: "50%",
           transform: "translateX(-50%)",
-          width: "64px",
-          height: "64px",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          width: isPremium ? "130px" : "64px",
+          height: isPremium ? "130px" : "64px",
+          overflow: "visible",
         }}
       >
-        <img
-          src={iconSrc}
-          alt={feature.title}
-          style={isPremium ? premiumIconStyles : defaultIconStyles}
-        />
+        <img src={iconSrc} alt={feature.title} style={iconStyles} />
       </Box>
 
       <Box
