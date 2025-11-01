@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import { TextField, InputAdornment, IconButton } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 import {
   Email,
   Lock,
@@ -31,6 +32,7 @@ const validationSchema = Yup.object({
 });
 
 const LoginForm = ({ goToForgot }) => {
+  const navigate = useNavigate();
   const [isSignup, setIsSignup] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -52,6 +54,11 @@ const LoginForm = ({ goToForgot }) => {
   const handleSubmit = (values) => {
     console.log("Form Submitted:", values);
     localStorage.setItem("savedUsername", values.username);
+
+    // ✅ فقط اگر رمز عبور وارد شده بود برو به صفحه مورد نظر
+    if (values.password.trim() !== "") {
+      navigate("/"); // مسیر مورد نظر رو اینجا بگذار
+    }
   };
 
   return (
@@ -67,7 +74,7 @@ const LoginForm = ({ goToForgot }) => {
         لطفاً اطلاعات خود را وارد کنید.
       </p>
 
-      {/* دکمه‌های ورود / ثبت‌نام */}
+      {/* دکمه های ورود و ثبت نام */}
       <div className="flex mb-6 rounded-lg overflow-hidden border border-[rgba(255,255,255,0.1)]">
         <button
           type="button"
@@ -89,6 +96,7 @@ const LoginForm = ({ goToForgot }) => {
         </button>
       </div>
 
+      {/* فرم */}
       <Formik
         enableReinitialize
         initialValues={{
@@ -103,7 +111,6 @@ const LoginForm = ({ goToForgot }) => {
       >
         {({ errors, touched, handleChange, handleBlur, values }) => (
           <Form className="flex flex-col text-right">
-            {/* فیلد نام کاربری */}
             {isSignup && (
               <div className="mb-3">
                 <label className="text-sm text-gray-300 mb-1 pr-1">
@@ -131,7 +138,6 @@ const LoginForm = ({ goToForgot }) => {
               </div>
             )}
 
-            {/* فیلد ایمیل */}
             <div className="mb-3">
               <label className="text-sm text-gray-300 mb-1 pr-1">ایمیل</label>
               <TextField
@@ -155,7 +161,6 @@ const LoginForm = ({ goToForgot }) => {
               />
             </div>
 
-            {/* فیلد رمز عبور */}
             <div className="mb-3">
               <label className="text-sm text-gray-300 mb-1 pr-1">
                 رمز عبور
@@ -192,7 +197,6 @@ const LoginForm = ({ goToForgot }) => {
               />
             </div>
 
-            {/* فیلد تکرار رمز عبور (فقط در حالت ثبت‌نام) */}
             {isSignup && (
               <div className="mb-3">
                 <label className="text-sm text-gray-300 mb-1 pr-1">
@@ -239,7 +243,6 @@ const LoginForm = ({ goToForgot }) => {
               </div>
             )}
 
-            {/* فراموشی رمز عبور */}
             {!isSignup && (
               <div className="flex justify-end mb-4 text-xs text-gray-400">
                 <button
@@ -252,7 +255,7 @@ const LoginForm = ({ goToForgot }) => {
               </div>
             )}
 
-            {/* دکمه ارسال */}
+            {/* ✅ دکمه ورود / ثبت نام */}
             <button
               type="submit"
               className="cursor-pointer w-full py-2.5 rounded-md font-semibold text-sm text-white bg-gradient-to-r from-[#ff356a] to-[#ff527f] hover:opacity-90 transition-all shadow-[0_0_10px_rgba(255,82,130,0.35)]"
@@ -263,7 +266,6 @@ const LoginForm = ({ goToForgot }) => {
         )}
       </Formik>
 
-      {/* ورود با شبکه‌های اجتماعی */}
       <div className="flex items-center justify-center my-6">
         <div className="flex-1 h-[1px] bg-[rgba(255,255,255,0.15)]" />
         <span className="mx-2 text-xs text-gray-400">ورود از طریق</span>

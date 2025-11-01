@@ -9,7 +9,6 @@ const EmailConfirmation = ({ goToReset, goBack }) => {
   const [timer, setTimer] = useState(60);
   const [canResend, setCanResend] = useState(false);
 
-  // 🔹 تایمر ۶۰ ثانیه‌ای
   useEffect(() => {
     if (timer > 0) {
       const interval = setInterval(() => setTimer((t) => t - 1), 1000);
@@ -27,17 +26,17 @@ const EmailConfirmation = ({ goToReset, goBack }) => {
   };
 
   const handleInput = (e, index, setFieldValue) => {
-    const value = e.target.value.replace(/\D/, ""); // فقط عدد
+    const value = e.target.value.replace(/\D/, "");
     setFieldValue(`code${index + 1}`, value);
 
     if (value && index < 5) {
-      inputRefs.current[index + 1].focus(); // برو خونه بعدی
+      inputRefs.current[index + 1].focus();
     }
   };
 
   const handleKeyDown = (e, index) => {
     if (e.key === "Backspace" && !e.target.value && index > 0) {
-      inputRefs.current[index - 1].focus(); // برگرد به قبلی
+      inputRefs.current[index - 1].focus();
     }
   };
 
@@ -50,7 +49,6 @@ const EmailConfirmation = ({ goToReset, goBack }) => {
     code6: Yup.string().required(),
   });
 
-  // 🔸 تبدیل ثانیه به فرمت mm:ss
   const formatTime = (seconds) => {
     const m = String(Math.floor(seconds / 60)).padStart(2, "0");
     const s = String(seconds % 60).padStart(2, "0");
@@ -59,7 +57,6 @@ const EmailConfirmation = ({ goToReset, goBack }) => {
 
   return (
     <div className="relative w-[380px] rounded-[22px] overflow-hidden shadow-[0_0_30px_rgba(0,0,0,0.6)] bg-gradient-to-b from-[rgba(67,83,255,0.15)] to-[rgba(255,80,180,0.15)] backdrop-blur-lg p-8 text-center">
-      {/* 🔙 فلش برگشت بالا چپ */}
       <button
         onClick={goBack}
         className="absolute top-4 left-4 flex items-center justify-center w-9 h-9 border border-[rgba(255,255,255,0.3)] rounded-lg text-gray-300 hover:text-white hover:border-white transition-all"
@@ -96,7 +93,6 @@ const EmailConfirmation = ({ goToReset, goBack }) => {
       >
         {({ setFieldValue }) => (
           <Form>
-            {/* 🔢 باکس‌های ورود کد */}
             <div
               className="flex justify-between gap-2 mb-6"
               style={{ direction: "ltr" }}
@@ -124,7 +120,6 @@ const EmailConfirmation = ({ goToReset, goBack }) => {
               تأیید کد
             </button>
 
-            {/* 🔁 تایمر و دریافت مجدد */}
             <div className="mt-5 text-sm text-gray-400">
               کد تأیید را دریافت نکردید؟{" "}
               {!canResend ? (

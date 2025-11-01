@@ -21,7 +21,6 @@ function SlideTransition(props) {
   return <Slide {...props} direction="up" />;
 }
 
-// ✅ Snackbar با بک‌گراند تیره و آیکون بالا چپ
 const CustomAlert = styled(MuiAlert)(() => ({
   position: "relative",
   backgroundColor: "#18191D59",
@@ -76,7 +75,6 @@ const ChangePassword = ({ goBack, goToLogin }) => {
 
   return (
     <>
-      {/* ✅ Snackbar اصلاح‌شده با دکمه بستن بالا چپ */}
       <Snackbar
         open={snackbarOpen}
         onClose={handleSnackbarClose}
@@ -89,7 +87,6 @@ const ChangePassword = ({ goBack, goToLogin }) => {
           variant="filled"
           icon={<CheckCircle sx={{ color: "#5eff8d", fontSize: 22 }} />}
         >
-          {/* دکمه بستن بالا سمت چپ */}
           <IconButton
             size="small"
             aria-label="close"
@@ -114,9 +111,7 @@ const ChangePassword = ({ goBack, goToLogin }) => {
         </CustomAlert>
       </Snackbar>
 
-      {/* فرم تغییر رمز */}
       <div className="relative w-[380px] rounded-[22px] overflow-hidden shadow-[0_0_30px_rgba(0,0,0,0.6)] bg-gradient-to-b from-[rgba(67,83,255,0.15)] to-[rgba(255,80,180,0.15)] backdrop-blur-lg p-8 text-center">
-        {/* فلش بازگشت بالا چپ */}
         <div className="absolute top-4 left-4">
           <div
             onClick={goBack}
@@ -137,7 +132,6 @@ const ChangePassword = ({ goBack, goToLogin }) => {
           رمز عبور جدید خود را وارد کنید.
         </p>
 
-        {/* فیلد رمز جدید */}
         <label className="block text-sm text-gray-300 pb-2 text-right pr-1">
           رمز عبور جدید
         </label>
@@ -166,7 +160,6 @@ const ChangePassword = ({ goBack, goToLogin }) => {
           }}
         />
 
-        {/* فیلد تکرار رمز */}
         <label className="block text-sm text-gray-300 pb-2 mt-4 text-right pr-1">
           تکرار رمز عبور جدید
         </label>

@@ -6,7 +6,7 @@ import EmailConfirmation from "./EmailConfirmation";
 import ChangePassword from "./ChangePassword";
 
 function BackLog() {
-  const [step, setStep] = useState("login"); // login | forgot | verify | reset
+  const [step, setStep] = useState("login");
 
   return (
     <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050509] text-white font-sans">

@@ -25,7 +25,6 @@ const ForgotPassword = ({ goToVerify, goBack }) => {
 
   return (
     <div className="relative w-[380px] rounded-[22px] overflow-hidden shadow-[0_0_30px_rgba(0,0,0,0.6)] bg-gradient-to-b from-[rgba(67,83,255,0.15)] to-[rgba(255,80,180,0.15)] backdrop-blur-lg p-8 text-center">
-      {/* ✅ فلش بازگشت گوشه بالا چپ */}
       <button
         onClick={goBack}
         className="absolute top-4 left-4 w-9 h-9 flex items-center justify-center 
