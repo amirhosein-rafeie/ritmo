@@ -12,9 +12,7 @@ import {
   ChevronRight,
 } from "@mui/icons-material";
 
-const Sidebar = ({ isOpen, onToggle }) => {
-  const [activeItem, setActiveItem] = useState("خانه");
-
+const Sidebar = ({ isOpen, onToggle, activeItem, onActiveItemChange }) => {
   const navigationItems = [
     {
       title: "خانه",
@@ -49,7 +47,9 @@ const Sidebar = ({ isOpen, onToggle }) => {
   ];
 
   const handleItemClick = (title) => {
-    setActiveItem(title);
+    if (onActiveItemChange) {
+      onActiveItemChange(title);
+    }
   };
 
   return (

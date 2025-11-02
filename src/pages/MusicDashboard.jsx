@@ -3,12 +3,18 @@ import { useState } from "react";
 import Sidebar from "../components/music-dashboard/Sidebar";
 import Navbar from "../components/music-dashboard/Navbar";
 import MusicTrendSlider from "../components/music-dashboard/MusicTrendSlider";
+import CategorySection from "../components/music-dashboard/categorie/CategorySection";
 
 const MusicDashboard = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [activeItem, setActiveItem] = useState("خانه");
 
   const handleSidebarToggle = () => {
     setIsSidebarOpen(!isSidebarOpen);
+  };
+
+  const handleActiveItemChange = (item) => {
+    setActiveItem(item);
   };
 
   return (
@@ -22,7 +28,12 @@ const MusicDashboard = () => {
         flexDirection: "row",
       }}
     >
-      <Sidebar isOpen={isSidebarOpen} onToggle={handleSidebarToggle} />
+      <Sidebar
+        isOpen={isSidebarOpen}
+        onToggle={handleSidebarToggle}
+        activeItem={activeItem}
+        onActiveItemChange={handleActiveItemChange}
+      />
       
       {!isSidebarOpen && (
         <Box
@@ -86,7 +97,8 @@ const MusicDashboard = () => {
             gap: "40px",
           }}
         >
-          <MusicTrendSlider />
+          {activeItem === "خانه" && <MusicTrendSlider />}
+          {activeItem === "دسته‌بندی" && <CategorySection />}
         </Box>
       </Box>
     </Box>
