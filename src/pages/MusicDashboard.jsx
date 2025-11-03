@@ -6,6 +6,7 @@ import MusicTrendSlider from "../components/music-dashboard/MusicTrendSlider";
 import MusicSliderAlbum from "../components/music-dashboard/MusicPlayListslider";
 import CategorySlider from "../components/music-dashboard/CategorySlider";
 import CategorySection from "../components/music-dashboard/categorie/CategorySection";
+import MusicPageFooter from "../components/music-dashboard/MusicPageFooter";
 
 const MusicDashboard = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -67,6 +68,7 @@ const MusicDashboard = () => {
           )}
           {activeItem === "دسته‌بندی" && <CategorySection />}
         </Box>
+        <MusicPageFooter />
       </Box>
     </Box>
   );

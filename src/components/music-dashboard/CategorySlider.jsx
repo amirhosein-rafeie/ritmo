@@ -26,7 +26,7 @@ const CategorySlider = () => {
     <Box
       sx={{
         display: "inline-block",
-        transform: "scale(1.050) translateX(-35px)",
+        transform: "scale(1.050) translateX(-30px) translateY(-30px) ",
         transformOrigin: "top left",
       }}
     >
