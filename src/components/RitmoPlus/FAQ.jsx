@@ -1,6 +1,6 @@
 import { useState } from "react";
-import Down from "../../assets/Down.png"; // فلش پایین
-import Up from "../../assets/Up.png"; // فلش بالا
+import Down from "../../assets/Down.png";
+import Up from "../../assets/Up.png";
 
 const faqs = [
   {

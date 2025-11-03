@@ -3,6 +3,8 @@ import { useState } from "react";
 import Sidebar from "../components/music-dashboard/Sidebar";
 import Navbar from "../components/music-dashboard/Navbar";
 import MusicTrendSlider from "../components/music-dashboard/MusicTrendSlider";
+import MusicSliderAlbum from "../components/music-dashboard/MusicPlayListslider";
+import CategorySlider from "../components/music-dashboard/CategorySlider";
 import CategorySection from "../components/music-dashboard/categorie/CategorySection";
 
 const MusicDashboard = () => {
@@ -56,7 +58,13 @@ const MusicDashboard = () => {
             gap: "40px",
           }}
         >
-          {activeItem === "خانه" && <MusicTrendSlider />}
+          {activeItem === "خانه" && (
+            <>
+              <MusicTrendSlider />
+              <MusicSliderAlbum />
+              <CategorySlider />
+            </>
+          )}
           {activeItem === "دسته‌بندی" && <CategorySection />}
         </Box>
       </Box>

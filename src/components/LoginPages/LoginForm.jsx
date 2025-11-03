@@ -55,9 +55,8 @@ const LoginForm = ({ goToForgot }) => {
     console.log("Form Submitted:", values);
     localStorage.setItem("savedUsername", values.username);
 
-    // ✅ فقط اگر رمز عبور وارد شده بود برو به صفحه مورد نظر
     if (values.password.trim() !== "") {
-      navigate("/"); // مسیر مورد نظر رو اینجا بگذار
+      navigate("/");
     }
   };
 
@@ -74,7 +73,6 @@ const LoginForm = ({ goToForgot }) => {
         لطفاً اطلاعات خود را وارد کنید.
       </p>
 
-      {/* دکمه های ورود و ثبت نام */}
       <div className="flex mb-6 rounded-lg overflow-hidden border border-[rgba(255,255,255,0.1)]">
         <button
           type="button"
@@ -96,7 +94,6 @@ const LoginForm = ({ goToForgot }) => {
         </button>
       </div>
 
-      {/* فرم */}
       <Formik
         enableReinitialize
         initialValues={{
@@ -255,7 +252,6 @@ const LoginForm = ({ goToForgot }) => {
               </div>
             )}
 
-            {/* ✅ دکمه ورود / ثبت نام */}
             <button
               type="submit"
               className="cursor-pointer w-full py-2.5 rounded-md font-semibold text-sm text-white bg-gradient-to-r from-[#ff356a] to-[#ff527f] hover:opacity-90 transition-all shadow-[0_0_10px_rgba(255,82,130,0.35)]"

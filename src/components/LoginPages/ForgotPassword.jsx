@@ -2,7 +2,7 @@ import React from "react";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import { TextField, InputAdornment } from "@mui/material";
-import { Email, ArrowBackIosNewRounded } from "@mui/icons-material"; // 👈 فلش اینجا اضافه شد
+import { Email, ArrowBackIosNewRounded } from "@mui/icons-material";
 import topIcon from "../../assets/SymbolFrame.png";
 
 const ForgotPassword = ({ goToVerify, goBack }) => {
