@@ -14,6 +14,9 @@ const Navbar = () => {
       sx={{
         width: "100%",
         height: "100px",
+        position: "sticky",
+        top: 0,
+        zIndex: 1100,
         pr: "32px",
         pl: "32px",
         gap: "32px",
