@@ -55,13 +55,17 @@ const LoginForm = ({ goToForgot }) => {
     console.log("Form Submitted:", values);
     localStorage.setItem("savedUsername", values.username);
 
-    if (values.password.trim() !== "") {
+    console.log("called");
+
+    if (values.password.trim() === "12345") {
       navigate("/");
+    } else {
+      alert("Username or password is wrong");
     }
   };
 
   return (
-    <div className="relative w-[380px] rounded-[22px] overflow-hidden shadow-[0_0_30px_rgba(0,0,0,0.6)] bg-gradient-to-b from-[rgba(67,83,255,0.15)] to-[rgba(255,80,180,0.15)] backdrop-blur-lg p-8 text-center">
+    <div className="relative w-[380px] rounded-[22px] overflow-hidden shadow-[0_0_30px_rgba(0,0,0,0.6)] bg-linear-to-b from-[rgba(67,83,255,0.15)] to-[rgba(255,80,180,0.15)] backdrop-blur-lg p-8 text-center">
       <img
         src={topIcon}
         alt="Logo"
@@ -254,7 +258,7 @@ const LoginForm = ({ goToForgot }) => {
 
             <button
               type="submit"
-              className="cursor-pointer w-full py-2.5 rounded-md font-semibold text-sm text-white bg-gradient-to-r from-[#ff356a] to-[#ff527f] hover:opacity-90 transition-all shadow-[0_0_10px_rgba(255,82,130,0.35)]"
+              className="cursor-pointer w-full py-2.5 rounded-md font-semibold text-sm text-white bg-linear-to-r from-[#ff356a] to-[#ff527f] hover:opacity-90 transition-all shadow-[0_0_10px_rgba(255,82,130,0.35)]"
             >
               {isSignup ? "ثبت نام" : "ورود"}
             </button>
@@ -263,9 +267,9 @@ const LoginForm = ({ goToForgot }) => {
       </Formik>
 
       <div className="flex items-center justify-center my-6">
-        <div className="flex-1 h-[1px] bg-[rgba(255,255,255,0.15)]" />
+        <div className="flex-1 h-px bg-[rgba(255,255,255,0.15)]" />
         <span className="mx-2 text-xs text-gray-400">ورود از طریق</span>
-        <div className="flex-1 h-[1px] bg-[rgba(255,255,255,0.15)]" />
+        <div className="flex-1 h-px bg-[rgba(255,255,255,0.15)]" />
       </div>
 
       <div className="flex justify-center items-center gap-8 pb-2">
