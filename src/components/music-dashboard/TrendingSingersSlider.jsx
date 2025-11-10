@@ -28,7 +28,6 @@ function TrendingSingersSlider() {
 
   return (
     <div className="relative w-full mx-auto py-10 px-[50px] pr-[270px]">
-      {/* عنوان و دکمه‌ها */}
       <div className="flex justify-between items-center mb-6 text-2xl">
         <p className="text-white font-semibold">خواننده های ترند</p>
         <div className="flex gap-4">
@@ -52,7 +51,7 @@ function TrendingSingersSlider() {
         spaceBetween={10}
         loop
         grabCursor={true}
-        speed={700}
+        speed={500}
         centeredSlides={false}
         slidesPerGroup={1}
         navigation={false}

@@ -5,6 +5,8 @@ import Navbar from "../components/music-dashboard/Navbar";
 import MusicTrendSlider from "../components/music-dashboard/MusicTrendSlider";
 import ShowcaseSection from "../components/music-dashboard/ShowcaseSection.jsx";
 import TrendingSingersSlider from "../components/music-dashboard/TrendingSingersSlider.jsx";
+import MusicVid from "../components/music-dashboard/MusicVid.jsx";
+import MusicAlbums from "../components/music-dashboard/MusicAlbums.jsx";
 
 const MusicDashboard = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -95,6 +97,8 @@ const MusicDashboard = () => {
       </Box>
       <ShowcaseSection />
       <TrendingSingersSlider />
+      <MusicVid />
+      <MusicAlbums />
     </>
   );
 };
