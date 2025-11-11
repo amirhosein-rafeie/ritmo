@@ -29,7 +29,7 @@ function MusicAlbums() {
   return (
     <div className="relative w-full mx-auto py-10 px-[50px] pr-[270px]">
       <div className="flex justify-between items-center mb-6 text-2xl">
-        <p className="text-white font-semibold">خواننده های ترند</p>
+        <p className="text-white font-semibold"> آلبوم ها</p>
         <div className="flex gap-4">
           <button
             onClick={() => swiperRef.current?.slidePrev()}
@@ -51,7 +51,7 @@ function MusicAlbums() {
 
       <Swiper
         slidesPerView={5}
-        spaceBetween={10}
+        spaceBetween={15}
         loop
         grabCursor={false}
         speed={700}
@@ -70,7 +70,7 @@ function MusicAlbums() {
               <img
                 src={item.src}
                 alt={item.name}
-                className="w-52 h-52 rounded-[10px] object-cover shadow-lg"
+                className=" rounded-[10px] object-cover shadow-lg"
               />
               <h1 className="mt-4 text-lg md:text-xl font-semibold text-white text-center">
                 {item.Music}

@@ -109,10 +109,8 @@ function MusicVid() {
                         fontSize: 25,
                         color: "#ff4d4d",
                         cursor: "pointer",
-                        transition: "all 0.3s ease",
-                        "&:hover": {
-                          transform: "scale(1.2)",
-                        },
+                        transition: "all 0.1s ease",
+                        "&:hover": {},
                       }}
                     />
                   ) : (
@@ -122,10 +120,9 @@ function MusicVid() {
                         fontSize: 25,
                         color: "#a19d9d",
                         cursor: "pointer",
-                        transition: "all 0.3s ease",
+                        transition: "all 0.1s ease",
                         "&:hover": {
                           color: "#ff4d4d",
-                          transform: "scale(1.2)",
                         },
                       }}
                     />
@@ -137,10 +134,8 @@ function MusicVid() {
                         fontSize: 25,
                         color: "#ffcc00",
                         cursor: "pointer",
-                        transition: "all 0.3s ease",
-                        "&:hover": {
-                          transform: "scale(1.2)",
-                        },
+                        transition: "all 0.1s ease",
+                        "&:hover": {},
                       }}
                     />
                   ) : (
@@ -150,10 +145,9 @@ function MusicVid() {
                         fontSize: 25,
                         color: "#a19d9d",
                         cursor: "pointer",
-                        transition: "all 0.3s ease",
+                        transition: "all 0.1s ease",
                         "&:hover": {
                           color: "#ffcc00",
-                          transform: "scale(1.2)",
                         },
                       }}
                     />
