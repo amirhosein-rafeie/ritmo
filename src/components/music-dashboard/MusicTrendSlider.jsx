@@ -6,14 +6,11 @@ import { useMusicPlayer } from "../../utils/hooks/useMusicPlayer";
 const MusicTrendSlider = () => {
   const { playTrack } = useMusicPlayer();
 
-  
-
   const totalSlides = slides.length;
   const slotPositions = [-460, -260, 0, 260, 460];
   const [activeIndex, setActiveIndex] = useState(2);
 
   const handleCardClick = (index) => {
-   
     setActiveIndex(index);
   };
 

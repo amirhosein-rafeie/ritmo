@@ -9,6 +9,7 @@ import PlaybackControls from "./PlaybackControls";
 import ProgressBar from "./ProgressBar";
 import VolumeControl from "./VolumeControl";
 import ShortcutsModal from "./ShortcutsModal";
+import AddToPlaylistDialog from "./AddToPlaylistDialog";
 
 const MusicPlayer = () => {
   const convertToPersian = useConvertToPersian();
@@ -30,6 +31,7 @@ const MusicPlayer = () => {
   const [previousTrack, setPreviousTrack] = useState(null);
   const [showShortcutsTip, setShowShortcutsTip] = useState(false);
   const [hasPlayedOnce, setHasPlayedOnce] = useState(false);
+  const [addDialogOpen, setAddDialogOpen] = useState(false);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -249,6 +251,7 @@ const MusicPlayer = () => {
                 height: "30px",
                 "&:hover": { opacity: 0.7 },
               }}
+              onClick={() => setAddDialogOpen(true)}
             >
               <img
                 src="/queue.png"
@@ -312,6 +315,11 @@ const MusicPlayer = () => {
       <ShortcutsModal
         open={showShortcutsTip}
         onClose={() => setShowShortcutsTip(false)}
+      />
+      <AddToPlaylistDialog
+        open={addDialogOpen}
+        onClose={() => setAddDialogOpen(false)}
+        track={currentTrack}
       />
     </>
   );
